@@ -51,14 +51,6 @@
                 0 8px 0 0 #cbd5e1; /* שולי תלת-ממד תחתונים */
         }
 
-        .dark .card-3d {
-            box-shadow: 
-                0 10px 20px -5px rgba(0, 0, 0, 0.6),
-                0 4px 6px -2px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                0 8px 0 0 #151d33;
-        }
-
         .card-3d:hover {
             transform: translateY(-8px) scale(1.02);
             box-shadow: 
@@ -68,13 +60,13 @@
                 0 12px 0 0 #0ea5e9;
         }
 
-        /* כרטיסיית Flip בתלת-ממד */
+        /* כרטיסיית Flip בתלת-ממד - מואטת להיפוך חלק */
         .flip-card { 
             perspective: 1200px; 
         }
 
         .flip-card-inner { 
-            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            transition: transform 1.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
             transform-style: preserve-3d; 
             position: relative; 
             width: 100%; 
@@ -98,13 +90,6 @@
                 0 8px 10px -6px rgba(0, 0, 0, 0.1),
                 inset 0 1px 1px rgba(255, 255, 255, 0.8);
             overflow: hidden;
-        }
-
-        .dark .flip-card-front, .dark .flip-card-back {
-            box-shadow: 
-                0 15px 25px -5px rgba(0, 0, 0, 0.6),
-                0 8px 10px -6px rgba(0, 0, 0, 0.3),
-                inset 0 1px 1px rgba(255, 255, 255, 0.1);
         }
 
         .flip-card-back { 
@@ -157,13 +142,6 @@
                 inset 0 2px 4px rgba(255, 255, 255, 0.8);
         }
 
-        .dark .map-box-3d {
-            box-shadow: 
-                0 20px 35px -10px rgba(0, 0, 0, 0.6),
-                0 10px 10px -5px rgba(0, 0, 0, 0.3),
-                inset 0 2px 4px rgba(255, 255, 255, 0.1);
-        }
-
         /* סגנונות רקע למפה מאוירת */
         .map-bg-navy {
             background-color: #ffffff;
@@ -174,23 +152,12 @@
             background-position: 0 0, 15px 15px;
         }
 
-        .dark .map-bg-navy {
-            background-color: #1c2541;
-            background-image: 
-                radial-gradient(#3a506b 1.5px, transparent 1.5px), 
-                radial-gradient(#3a506b 1.5px, #1c2541 1.5px);
-        }
-
         /* קנבס משחק */
         #gameCanvas {
             background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
             touch-action: none;
             border-radius: 1rem;
             cursor: pointer;
-        }
-
-        .dark #gameCanvas {
-            background: linear-gradient(to bottom, #1c2541, #0b132b);
         }
 
         /* כפתור תלת ממדי */
@@ -220,10 +187,10 @@
 <body id="bodyTag" class="bg-navyBg text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-skyAccent-500 selection:text-white transition-colors duration-500">
 
     <!-- כותרת עליונה / Header -->
-    <header id="headerTag" class="bg-navyCard/90 dark:bg-slate-950/90 backdrop-blur-md sticky top-0 z-40 border-b border-navyCardLight/50 dark:border-slate-800 shadow-lg transition-colors duration-500">
-        <div class="max-w-6xl mx-auto px-4 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <header id="headerTag" class="bg-navyCard/90 backdrop-blur-md sticky top-0 z-40 border-b border-navyCardLight/50 shadow-lg transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-4 py-4 md:py-6 flex items-center justify-between">
             
-            <div class="text-center md:text-right">
+            <div class="text-right">
                 <div class="inline-flex items-center gap-2 bg-skyAccent-500/10 px-3 py-1 rounded-full border border-skyAccent-500/30 mb-1 shadow-inner">
                     <i class="fa-solid font-bold text-skyAccent-400 fa-water text-xs"></i>
                     <span class="text-xs font-semibold text-skyAccent-300 tracking-wide">סיכום חוויות קיץ</span>
@@ -231,14 +198,6 @@
                 <h1 id="mainTitle" class="text-2xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
                     הרפתקאות הקיץ של יונתן <span class="inline-block hover:rotate-12 transition-transform duration-300">🏄‍♂️</span>
                 </h1>
-            </div>
-
-            <!-- כפתור מצב יום / מצב לילה -->
-            <div class="flex items-center gap-3">
-                <button onclick="toggleTheme()" id="themeBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-800 hover:bg-skyAccent-50 font-semibold text-xs border border-slate-200 transition-all shadow-md active:translate-y-0.5 dark:bg-slate-800 dark:text-white dark:border-slate-700">
-                    <i id="themeIcon" class="fa-solid fa-moon text-indigo-600 text-sm"></i>
-                    <span id="themeText">מצב לילה</span>
-                </button>
             </div>
 
         </div>
@@ -263,47 +222,47 @@
                 <div class="flip-card h-[400px] w-full cursor-pointer">
                     <div class="flip-card-inner">
                         <!-- צד קדמי -->
-                        <div class="flip-card-front flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-2 border-slate-200/80 dark:border-navyCardLight">
-                            <!-- תמונת רקע עליונה -->
-                            <div class="relative h-44 w-full overflow-hidden bg-sky-100 dark:bg-slate-800 flex items-center justify-center">
-                                <img src="https://images.unsplash.com/photo-1531722569936-825d3dd91b15?auto=format&fit=crop&w=600&q=80" 
+                        <div class="flip-card-front flex flex-col justify-between bg-white text-slate-800 text-right border-2 border-slate-200/80">
+                            <!-- תמונת רקע עליונה - גלי ים תכולים מעוצבים ללא דמות אדם -->
+                            <div class="relative h-44 w-full overflow-hidden bg-sky-100 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=600&q=80" 
                                      alt="" 
-                                     class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-110"
+                                     class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
                                      onerror="this.onerror=null; this.parentElement.style.background='linear-gradient(135deg, #0284c7, #38bdf8)';" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-navyCard/90 text-skyAccent-600 dark:text-skyAccent-400 font-bold flex items-center justify-center text-sm shadow-md">
+                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-skyAccent-600 font-bold flex items-center justify-center text-sm shadow-md">
                                     1
                                 </span>
-                                <span class="absolute top-3 left-3 bg-white/90 dark:bg-navyCard/90 text-slate-800 dark:text-white text-xs px-3 py-1 rounded-full font-semibold shadow-md">
+                                <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-xs px-3 py-1 rounded-full font-semibold shadow-md">
                                     <i class="fa-solid fa-location-dot text-skyAccent-500 ml-1"></i> הרצליה
                                 </span>
                             </div>
                             
                             <div class="p-5 my-auto text-center space-y-2">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">גלישת גלים בחוף ים</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">חוף אכדיה, הרצליה</p>
+                                <h3 class="text-xl font-bold text-slate-900">גלישת גלים בחוף ים</h3>
+                                <p class="text-xs text-slate-500 font-medium">חוף אכדיה, הרצליה</p>
                             </div>
 
-                            <div class="p-3 text-center border-t border-slate-100 dark:border-navyCardLight bg-slate-50 dark:bg-slate-900/40">
-                                <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-semibold inline-flex items-center gap-1">
+                            <div class="p-3 text-center border-t border-slate-100 bg-slate-50">
+                                <span class="text-xs text-skyAccent-600 font-semibold inline-flex items-center gap-1">
                                     סובב אותי לסיפור המלא <i class="fa-solid fa-rotate-left text-[10px]"></i>
                                 </span>
                             </div>
                         </div>
                         
                         <!-- צד אחורי -->
-                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-4 border-skyAccent-400">
+                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white text-slate-800 text-right border-4 border-skyAccent-400">
                             <div>
-                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100 dark:border-navyCardLight">
-                                    <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-bold tracking-wider">סיפור החוויה</span>
-                                    <i class="fa-solid fa-quote-left text-slate-300 dark:text-slate-600"></i>
+                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                                    <span class="text-xs text-skyAccent-600 font-bold tracking-wider">סיפור החוויה</span>
+                                    <i class="fa-solid fa-quote-left text-slate-300"></i>
                                 </div>
-                                <h4 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">לתפוס את הגל הראשון</h4>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                                <h4 class="text-lg font-bold mb-3 text-slate-900">לתפוס את הגל הראשון</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed font-normal">
                                     תמיד חלמתי לעמוד על גלשן. החלק הקשה היה לקום מוקדם בבוקר, אבל כשתפסתי את הגל הראשון והרגשתי את הרוח והים - הבנתי שזה היה שווה כל שניה. חוויה של חופש אמיתי!
                                 </p>
                             </div>
-                            <div class="bg-skyAccent-50 dark:bg-navyBg/60 p-3 rounded-xl border border-skyAccent-100 dark:border-navyCardLight text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between font-medium shadow-xs">
+                            <div class="bg-skyAccent-50 p-3 rounded-xl border border-skyAccent-100 text-xs text-slate-700 flex items-center justify-between font-medium shadow-xs">
                                 <span>רמת אדרנלין:</span>
                                 <span class="text-skyAccent-500 font-bold">⭐⭐⭐⭐⭐</span>
                             </div>
@@ -315,47 +274,47 @@
                 <div class="flip-card h-[400px] w-full cursor-pointer">
                     <div class="flip-card-inner">
                         <!-- צד קדמי -->
-                        <div class="flip-card-front flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-2 border-slate-200/80 dark:border-navyCardLight">
+                        <div class="flip-card-front flex flex-col justify-between bg-white text-slate-800 text-right border-2 border-slate-200/80">
                             <!-- תמונת רקע עליונה -->
                             <div class="relative h-44 w-full overflow-hidden">
                                 <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" 
                                      alt="" 
-                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                                     class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
                                      onerror="this.onerror=null; this.parentElement.style.background='linear-gradient(135deg, #f97316, #fbbf24)';" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-navyCard/90 text-skyAccent-600 dark:text-skyAccent-400 font-bold flex items-center justify-center text-sm shadow-md">
+                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-skyAccent-600 font-bold flex items-center justify-center text-sm shadow-md">
                                     2
                                 </span>
-                                <span class="absolute top-3 left-3 bg-white/90 dark:bg-navyCard/90 text-slate-800 dark:text-white text-xs px-3 py-1 rounded-full font-semibold shadow-md">
+                                <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-xs px-3 py-1 rounded-full font-semibold shadow-md">
                                     <i class="fa-solid fa-location-dot text-skyAccent-500 ml-1"></i> חיפה
                                 </span>
                             </div>
                             
                             <div class="p-5 my-auto text-center space-y-2">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">רכיבה על אופניים</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">הרי הכרמל, חיפה</p>
+                                <h3 class="text-xl font-bold text-slate-900">רכיבה על אופניים</h3>
+                                <p class="text-xs text-slate-500 font-medium">הרי הכרמל, חיפה</p>
                             </div>
 
-                            <div class="p-3 text-center border-t border-slate-100 dark:border-navyCardLight bg-slate-50 dark:bg-slate-900/40">
-                                <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-semibold inline-flex items-center gap-1">
+                            <div class="p-3 text-center border-t border-slate-100 bg-slate-50">
+                                <span class="text-xs text-skyAccent-600 font-semibold inline-flex items-center gap-1">
                                     סובב אותי לסיפור המלא <i class="fa-solid fa-rotate-left text-[10px]"></i>
                                 </span>
                             </div>
                         </div>
                         
                         <!-- צד אחורי -->
-                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-4 border-skyAccent-400">
+                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white text-slate-800 text-right border-4 border-skyAccent-400">
                             <div>
-                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100 dark:border-navyCardLight">
-                                    <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-bold tracking-wider">סיפור החוויה</span>
-                                    <i class="fa-solid fa-quote-left text-slate-300 dark:text-slate-600"></i>
+                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                                    <span class="text-xs text-skyAccent-600 font-bold tracking-wider">סיפור החוויה</span>
+                                    <i class="fa-solid fa-quote-left text-slate-300"></i>
                                 </div>
-                                <h4 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">בין השבילים והיער</h4>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                                <h4 class="text-lg font-bold mb-3 text-slate-900">בין השבילים והיער</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed font-normal">
                                     מסלול שטח מאתגר ומפותל בתוך הנוף הירוק של הכרמל. העליות היו תלולות והעורק דפק, אבל הירידות המהירות והתצפית המרהיבה אל הים בסוף המסלול היו הפרס המושלם.
                                 </p>
                             </div>
-                            <div class="bg-skyAccent-50 dark:bg-navyBg/60 p-3 rounded-xl border border-skyAccent-100 dark:border-navyCardLight text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between font-medium shadow-xs">
+                            <div class="bg-skyAccent-50 p-3 rounded-xl border border-skyAccent-100 text-xs text-slate-700 flex items-center justify-between font-medium shadow-xs">
                                 <span>רמת מאמץ:</span>
                                 <span class="text-skyAccent-500 font-bold">🚴‍♂️🚴‍♂️🚴‍♂️🚴‍♂️</span>
                             </div>
@@ -367,47 +326,47 @@
                 <div class="flip-card h-[400px] w-full cursor-pointer">
                     <div class="flip-card-inner">
                         <!-- צד קדמי -->
-                        <div class="flip-card-front flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-2 border-slate-200/80 dark:border-navyCardLight">
+                        <div class="flip-card-front flex flex-col justify-between bg-white text-slate-800 text-right border-2 border-slate-200/80">
                             <!-- תמונת רקע עליונה -->
                             <div class="relative h-44 w-full overflow-hidden">
                                 <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?auto=format&fit=crop&w=600&q=80" 
                                      alt="[Image of שחייה עם דולפינים]" 
-                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                                     class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
                                      onerror="this.onerror=null; this.parentElement.style.background='linear-gradient(135deg, #0d9488, #2dd4bf)';" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-navyCard/90 text-skyAccent-600 dark:text-skyAccent-400 font-bold flex items-center justify-center text-sm shadow-md">
+                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-skyAccent-600 font-bold flex items-center justify-center text-sm shadow-md">
                                     3
                                 </span>
-                                <span class="absolute top-3 left-3 bg-white/90 dark:bg-navyCard/90 text-slate-800 dark:text-white text-xs px-3 py-1 rounded-full font-semibold shadow-md">
+                                <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-xs px-3 py-1 rounded-full font-semibold shadow-md">
                                     <i class="fa-solid fa-location-dot text-skyAccent-500 ml-1"></i> אילת
                                 </span>
                             </div>
                             
                             <div class="p-5 my-auto text-center space-y-2">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">שחייה עם דולפינים</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">ריף הדולפינים, אילת</p>
+                                <h3 class="text-xl font-bold text-slate-900">שחייה עם דולפינים</h3>
+                                <p class="text-xs text-slate-500 font-medium">ריף הדולפינים, אילת</p>
                             </div>
 
-                            <div class="p-3 text-center border-t border-slate-100 dark:border-navyCardLight bg-slate-50 dark:bg-slate-900/40">
-                                <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-semibold inline-flex items-center gap-1">
+                            <div class="p-3 text-center border-t border-slate-100 bg-slate-50">
+                                <span class="text-xs text-skyAccent-600 font-semibold inline-flex items-center gap-1">
                                     סובב אותי לסיפור המלא <i class="fa-solid fa-rotate-left text-[10px]"></i>
                                 </span>
                             </div>
                         </div>
                         
                         <!-- צד אחורי -->
-                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white dark:bg-navyCard text-slate-800 dark:text-slate-100 text-right border-4 border-skyAccent-400">
+                        <div class="flip-card-back p-6 flex flex-col justify-between bg-white text-slate-800 text-right border-4 border-skyAccent-400">
                             <div>
-                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100 dark:border-navyCardLight">
-                                    <span class="text-xs text-skyAccent-600 dark:text-skyAccent-400 font-bold tracking-wider">סיפור החוויה</span>
-                                    <i class="fa-solid fa-quote-left text-slate-300 dark:text-slate-600"></i>
+                                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                                    <span class="text-xs text-skyAccent-600 font-bold tracking-wider">סיפור החוויה</span>
+                                    <i class="fa-solid fa-quote-left text-slate-300"></i>
                                 </div>
-                                <h4 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">פגישה מתחת למים</h4>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                                <h4 class="text-lg font-bold mb-3 text-slate-900">פגישה מתחת למים</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed font-normal">
                                     ירדנו לדרום הרחוק לחוויה של פעם בחיים. לשחות במים הצלולים של ים סוף כשרק מטרים ספורים ממך שוחים דולפינים סקרנים וידידותיים בסביבתם הטבעית - רגע בלתי נשכח!
                                 </p>
                             </div>
-                            <div class="bg-skyAccent-50 dark:bg-navyBg/60 p-3 rounded-xl border border-skyAccent-100 dark:border-navyCardLight text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between font-medium shadow-xs">
+                            <div class="bg-skyAccent-50 p-3 rounded-xl border border-skyAccent-100 text-xs text-slate-700 flex items-center justify-between font-medium shadow-xs">
                                 <span>מדד האושר:</span>
                                 <span class="text-skyAccent-500 font-bold">🐬 10/10</span>
                             </div>
@@ -432,36 +391,36 @@
             <!-- 4 קוביות נתונים בצבע לבן בוהק בתלת-ממד -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                 
-                <div class="card-3d bg-white dark:bg-navyCard rounded-2xl p-6 border border-slate-200 dark:border-navyCardLight text-center cursor-pointer group">
+                <div class="card-3d bg-white rounded-2xl p-6 border border-slate-200 text-center cursor-pointer group">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-xl shadow-md border border-sky-300 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-snowflake"></i>
                     </div>
-                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-1" data-target="320">0</div>
-                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600 dark:text-slate-300">שעות מזגן</div>
+                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 mb-1" data-target="320">0</div>
+                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600">שעות מזגן</div>
                 </div>
 
-                <div class="card-3d bg-white dark:bg-navyCard rounded-2xl p-6 border border-slate-200 dark:border-navyCardLight text-center cursor-pointer group">
+                <div class="card-3d bg-white rounded-2xl p-6 border border-slate-200 text-center cursor-pointer group">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center text-2xl shadow-md border border-emerald-300 group-hover:scale-110 transition-transform">
                         🍉
                     </div>
-                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-1" data-target="45">0</div>
-                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600 dark:text-slate-300">פרוסות אבטיח</div>
+                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 mb-1" data-target="45">0</div>
+                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600">פרוסות אבטיח</div>
                 </div>
 
-                <div class="card-3d bg-white dark:bg-navyCard rounded-2xl p-6 border border-slate-200 dark:border-navyCardLight text-center cursor-pointer group">
+                <div class="card-3d bg-white rounded-2xl p-6 border border-slate-200 text-center cursor-pointer group">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-pink-400 to-rose-600 text-white flex items-center justify-center text-2xl shadow-md border border-pink-300 group-hover:scale-110 transition-transform">
                         🍦
                     </div>
-                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-1" data-target="28">0</div>
-                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600 dark:text-slate-300">גלידות וקרטיבים</div>
+                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 mb-1" data-target="28">0</div>
+                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600">גלידות וקרטיבים</div>
                 </div>
 
-                <div class="card-3d bg-white dark:bg-navyCard rounded-2xl p-6 border border-slate-200 dark:border-navyCardLight text-center cursor-pointer group">
+                <div class="card-3d bg-white rounded-2xl p-6 border border-slate-200 text-center cursor-pointer group">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md border border-amber-300 group-hover:scale-110 transition-transform">
                         🏊‍♂️
                     </div>
-                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-1" data-target="14">0</div>
-                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600 dark:text-slate-300">ביקורים בים ובבריכה</div>
+                    <div class="stat-num text-3xl md:text-4xl font-extrabold text-slate-900 mb-1" data-target="14">0</div>
+                    <div class="stat-label text-xs md:text-sm font-semibold text-slate-600">ביקורים בים ובבריכה</div>
                 </div>
 
             </div>
@@ -478,7 +437,7 @@
             </div>
 
             <!-- רכיב מפה ויזואלי בתלת-ממד -->
-            <div id="mapBox" class="relative w-full max-w-2xl mx-auto h-[500px] rounded-3xl border-2 border-slate-200 dark:border-navyCardLight map-box-3d bg-white dark:bg-navyCard map-bg-navy overflow-hidden p-6 flex flex-col justify-between transition-colors duration-500">
+            <div id="mapBox" class="relative w-full max-w-2xl mx-auto h-[500px] rounded-3xl border-2 border-slate-200 map-box-3d bg-white map-bg-navy overflow-hidden p-6 flex flex-col justify-between transition-colors duration-500">
                 
                 <!-- אלמנטים מאוירים ברקע המפה -->
                 <div class="absolute inset-0 pointer-events-none opacity-30">
@@ -489,13 +448,13 @@
                     </svg>
                 </div>
 
-                <div class="relative z-10 flex justify-between items-center text-xs text-slate-500 dark:text-slate-300 border-b border-slate-200 dark:border-navyCardLight/60 pb-2">
+                <div class="relative z-10 flex justify-between items-center text-xs text-slate-500 border-b border-slate-200 pb-2">
                     <span class="font-bold tracking-wider"><i class="fa-regular fa-map ml-1"></i> מפת חוויות ישראל</span>
                 </div>
 
                 <!-- רכיב מצפן ויזואלי -->
-                <div class="absolute top-12 left-6 z-20 bg-white/95 dark:bg-navyCard/95 backdrop-blur-xs p-2.5 rounded-2xl border border-slate-200 dark:border-navyCardLight shadow-lg flex flex-col items-center gap-1 pointer-events-none">
-                    <div class="relative w-12 h-12 flex items-center justify-center border-2 border-skyAccent-500/40 rounded-full bg-slate-50 dark:bg-slate-900/80 shadow-inner">
+                <div class="absolute top-12 left-6 z-20 bg-white/95 backdrop-blur-xs p-2.5 rounded-2xl border border-slate-200 shadow-lg flex flex-col items-center gap-1 pointer-events-none">
+                    <div class="relative w-12 h-12 flex items-center justify-center border-2 border-skyAccent-500/40 rounded-full bg-slate-50 shadow-inner">
                         <span class="absolute top-0.5 text-[9px] font-bold text-skyAccent-500">N</span>
                         <span class="absolute bottom-0.5 text-[8px] font-bold text-slate-400">S</span>
                         <span class="absolute right-0.5 text-[8px] font-bold text-slate-400">E</span>
@@ -504,9 +463,9 @@
                             <div class="w-1.5 h-4 bg-gradient-to-t from-rose-600 to-rose-400 rounded-t-full"></div>
                             <div class="w-1.5 h-4 bg-gradient-to-b from-slate-400 to-slate-300 rounded-b-full"></div>
                         </div>
-                        <div class="w-2.5 h-2.5 rounded-full bg-slate-800 dark:bg-white absolute z-10 border border-slate-300 shadow-xs"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-slate-800 absolute z-10 border border-slate-300 shadow-xs"></div>
                     </div>
-                    <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">צפון ⬆️</span>
+                    <span class="text-[10px] font-bold text-slate-700">צפון ⬆️</span>
                 </div>
 
                 <!-- נקודה 1: חיפה (צפון) -->
@@ -572,18 +531,18 @@
 
         <!-- חלק רביעי: חידון הקיץ האינטראקטיבי -->
         <section id="quiz" class="scroll-mt-24">
-            <div class="max-w-2xl mx-auto bg-white dark:bg-navyCard rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-navyCardLight shadow-xl">
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl">
                 <div class="text-center mb-6">
-                    <span class="bg-skyAccent-500/10 text-skyAccent-600 dark:text-skyAccent-400 text-xs px-3 py-1 rounded-full font-bold border border-skyAccent-500/20">
+                    <span class="bg-skyAccent-500/10 text-skyAccent-600 text-xs px-3 py-1 rounded-full font-bold border border-skyAccent-500/20">
                         ❓ בחן את עצמך
                     </span>
-                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">חידון חוויות הקיץ</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">כמה טוב אתם מכירים את הסיפורים של יונתן?</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-2">חידון חוויות הקיץ</h2>
+                    <p class="text-slate-500 text-xs mt-1">כמה טוב אתם מכירים את הסיפורים של יונתן?</p>
                 </div>
 
                 <div id="quizContainer" class="space-y-6">
-                    <div class="bg-slate-50 dark:bg-navyBg/60 p-4 rounded-2xl border border-slate-200 dark:border-navyCardLight">
-                        <p id="quizQuestion" class="font-bold text-slate-800 dark:text-slate-100 mb-4 text-center">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p id="quizQuestion" class="font-bold text-slate-800 mb-4 text-center">
                             איפה תפס יונתן את הגל הראשון שלו?
                         </p>
                         <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -591,7 +550,7 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-between items-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <div class="flex justify-between items-center text-xs font-semibold text-slate-500">
                         <span id="quizProgress">שאלה 1 מתוך 3</span>
                         <span id="quizScore">ניקוד: 0</span>
                     </div>
@@ -599,8 +558,8 @@
 
                 <div id="quizResult" class="hidden text-center space-y-4 py-6">
                     <div id="quizResultIcon" class="text-5xl">🏆</div>
-                    <h3 id="quizResultTitle" class="text-2xl font-bold text-slate-900 dark:text-white">כל הכבוד!</h3>
-                    <p id="resultText" class="text-slate-600 dark:text-slate-300 text-sm">סיימת את החידון בהצלחה!</p>
+                    <h3 id="quizResultTitle" class="text-2xl font-bold text-slate-900">כל הכבוד!</h3>
+                    <p id="resultText" class="text-slate-600 text-sm">סיימת את החידון בהצלחה!</p>
                     <button onclick="resetQuiz()" class="btn-3d px-6 py-2.5 bg-skyAccent-500 hover:bg-skyAccent-600 text-white font-bold rounded-xl text-sm">
                         שחק שוב 🔄
                     </button>
@@ -619,10 +578,10 @@
                 <p class="text-slate-300 text-sm mt-1">אספו לפחות 10 אבטיחים 🍉 ב-20 שניות והיזהרו מאננסים 🍍, מנגו 🥭 ושלגונים 🍦!</p>
             </div>
 
-            <div class="max-w-xl mx-auto bg-white dark:bg-navyCard rounded-3xl p-5 border border-slate-200 dark:border-navyCardLight shadow-2xl relative">
+            <div class="max-w-xl mx-auto bg-white rounded-3xl p-5 border border-slate-200 shadow-2xl relative">
                 
                 <!-- לוח תוצאות וזמן -->
-                <div class="grid grid-cols-3 gap-2 items-center px-4 py-2.5 mb-3 bg-slate-100 dark:bg-navyBg rounded-2xl font-bold text-xs md:text-sm text-slate-800 dark:text-slate-200 shadow-inner">
+                <div class="grid grid-cols-3 gap-2 items-center px-4 py-2.5 mb-3 bg-slate-100 rounded-2xl font-bold text-xs md:text-sm text-slate-800 shadow-inner">
                     <div class="text-right">
                         🍉 אבטיחים: <span id="gameWatermelonCount" class="text-emerald-500 font-extrabold text-base">0</span>/10
                     </div>
@@ -637,25 +596,25 @@
                 </div>
 
                 <!-- סליידרים מדדי התקדמות ופסילות -->
-                <div class="space-y-3 mb-4 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                <div class="space-y-3 mb-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
                     <!-- מדד אבטיחים -->
                     <div>
-                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700 dark:text-slate-200">
+                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700">
                             <span>🍉 מדד אבטיחים שנאספו:</span>
                             <span id="watermelonSliderLabel" class="text-emerald-500">0 / 10</span>
                         </div>
-                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-3 rounded-full overflow-hidden shadow-inner border border-slate-300 dark:border-slate-700">
+                        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden shadow-inner border border-slate-300">
                             <div id="watermelonProgressBar" class="bg-gradient-to-r from-emerald-500 to-green-400 h-full w-0 transition-all duration-300 rounded-full"></div>
                         </div>
                     </div>
 
                     <!-- מדד פסילות -->
                     <div>
-                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700 dark:text-slate-200">
+                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700">
                             <span>❌ מדד פסילות (פגיעה באננס/מנגו/שלגון):</span>
                             <span id="strikesSliderLabel" class="text-rose-500">0 / 3</span>
                         </div>
-                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-3 rounded-full overflow-hidden shadow-inner border border-slate-300 dark:border-slate-700">
+                        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden shadow-inner border border-slate-300">
                             <div id="strikesProgressBar" class="bg-gradient-to-r from-rose-500 to-red-600 h-full w-0 transition-all duration-300 rounded-full"></div>
                         </div>
                     </div>
@@ -663,7 +622,7 @@
 
                 <!-- קנבס המשחק -->
                 <div class="relative overflow-hidden rounded-2xl">
-                    <canvas id="gameCanvas" width="500" height="300" class="w-full h-[300px] border border-slate-200 dark:border-navyCardLight shadow-inner"></canvas>
+                    <canvas id="gameCanvas" width="500" height="300" class="w-full h-[300px] border border-slate-200 shadow-inner"></canvas>
 
                     <!-- מסך סיום משחק overlay -->
                     <div id="gameOverlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 hidden z-30 transition-all duration-300">
@@ -697,26 +656,7 @@
 
     <!-- לוגיקת JavaScript מלאה -->
     <script>
-        // --- 1. מצב יום / לילה (Theme Switcher) ---
-        function toggleTheme() {
-            const body = document.getElementById('bodyTag');
-            const themeIcon = document.getElementById('themeIcon');
-            const themeText = document.getElementById('themeText');
-            
-            body.classList.toggle('dark');
-            const isDark = body.classList.contains('dark');
-
-            if (isDark) {
-                themeIcon.className = 'fa-solid fa-sun text-amber-400 text-sm';
-                themeText.textContent = 'מצב יום';
-            } else {
-                themeIcon.className = 'fa-solid fa-moon text-indigo-600 text-sm';
-                themeText.textContent = 'מצב לילה';
-            }
-        }
-
-
-        // --- 2. ספירה מונפשת במספרים בלולאה מחזורית ---
+        // --- 1. ספירה מונפשת במספרים בלולאה מחזורית ---
         function initLoopingCounters() {
             const statNumbers = document.querySelectorAll('.stat-num');
             
@@ -742,7 +682,7 @@
         }
 
 
-        // --- 3. חידון אינטראקטיבי ---
+        // --- 2. חידון אינטראקטיבי ---
         const quizData = [
             {
                 question: "איפה תפס יונתן את הגל הראשון שלו?",
@@ -775,7 +715,7 @@
 
             q.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = "p-3 rounded-xl bg-white dark:bg-navyCard border-2 border-slate-200 dark:border-navyCardLight font-medium text-xs text-slate-800 dark:text-slate-100 hover:border-skyAccent-400 transition-all text-right shadow-xs";
+                btn.className = "p-3 rounded-xl bg-white border-2 border-slate-200 font-medium text-xs text-slate-800 hover:border-skyAccent-400 transition-all text-right shadow-xs";
                 btn.textContent = opt;
                 btn.onclick = () => selectAnswer(idx);
                 optionsContainer.appendChild(btn);
@@ -827,7 +767,7 @@
         }
 
 
-        // --- 4. משחק האבטיחים: תפוס רק אבטיחים ---
+        // --- 3. משחק האבטיחים: תפוס רק אבטיחים ---
         let canvas, ctx;
         let isGameRunning = false;
         let watermelonsCollected = 0;
@@ -841,7 +781,7 @@
         let items = [];
         let gameAnimationId = null;
 
-        // הפריטים שיכולים ליפול (ללא פצצות!)
+        // הפריטים שיכולים ליפול
         const gameItemTypes = [
             { icon: '🍉', isGood: true },
             { icon: '🍍', isGood: false },
